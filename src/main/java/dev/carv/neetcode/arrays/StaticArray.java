@@ -1,30 +1,34 @@
 package dev.carv.neetcode.arrays;
 
-import java.util.Arrays;
-import java.util.Objects;
 import java.util.stream.Collectors;
+import java.util.stream.IntStream;
 
 public class StaticArray {
 
     public static void main(String[] args) {
 
         int[] array = new int[] {7, 8, 6, 4, 1, 2, 3, 5, 9};
+        int length =  array.length;
 
-        printArray(array);
-        removeEnd(array);
-        printArray(array);
+        printArray(array, length);
+        length = removeEnd(array, length);
+        printArray(array, length);
 
     }
 
-    private static void removeEnd(int[] array) {
-        if (array.length > 0) {
-            array[array.length - 1] = 0;
+    private static int removeEnd(int[] array, int length) {
+        if (length > 0) {
+            array[length - 1] = 0;
+            length--;
         }
+        return length;
     }
 
-    private static void printArray(int[] array) {
+    private static void printArray(int[] array, int length) {
         System.out.println("[ " +
-            Arrays.stream(array).mapToObj(Objects::toString).collect(Collectors.joining(", ")) +
-            " ]");
+            IntStream.range(0, length)
+                .mapToObj(v -> String.valueOf(array[v]))
+                .collect(Collectors.joining(", "))
+            + " ]");
     }
 }
