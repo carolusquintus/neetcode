@@ -13,6 +13,12 @@ public class StaticArray {
         printArray(array, length);
         length = removeEnd(array, length);
         printArray(array, length);
+        length = removeMiddle(array, 5, length);
+        printArray(array, length);
+        length = removeMiddle(array, 3, length);
+        printArray(array, length);
+        length = insertEnd(array, 80, length);
+        printArray(array, length);
 
     }
 
@@ -22,6 +28,20 @@ public class StaticArray {
             length--;
         }
         return length;
+    }
+
+    private static int removeMiddle(int[] arr, int i, int length) {
+        for (int index = i + 1; index < length; index++) {
+            arr[index - 1] = arr[index];
+        }
+        return --length;
+    }
+
+    private static int insertEnd(int[] arr, int n, int length) {
+        if (length < arr.length) {
+            arr[length] = n;
+        }
+        return ++length;
     }
 
     private static void printArray(int[] array, int length) {
